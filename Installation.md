@@ -52,8 +52,29 @@ dependencies:
 ## 2) Shaded Dependency
 If you want to bundle the API inside your plugin jar, use `implementation` instead of `compileOnly`.
 
+### Maven
+```xml
+<repositories>
+  <repository>
+    <id>jitpack.io</id>
+    <url>https://jitpack.io</url>
+  </repository>
+</repositories>
+
+<dependency>
+  <groupId>com.github.Eisi05</groupId>
+  <artifactId>NpcApi-Paper</artifactId>
+  <version>1.21.x-15</version>
+</dependency>
+```
+
 ### Gradle
 ```gradle
+repositories {
+  mavenCentral()
+  maven { url "https://jitpack.io" }
+}
+
 dependencies {
   implementation "com.github.Eisi05:NpcApi-Paper:1.21.x-15"
 }
