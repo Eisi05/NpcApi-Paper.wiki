@@ -20,7 +20,7 @@ Then add NpcApi-Paper as `compileOnly/provided` in your plugin project.
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi-Paper</artifactId>
-  <version>1.21.x-17</version>
+  <version>1.21.x-18</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -33,7 +33,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly "com.github.Eisi05:NpcApi-Paper:1.21.x-17"
+  compileOnly "com.github.Eisi05:NpcApi-Paper:1.21.x-18"
 }
 ```
 
@@ -64,7 +64,7 @@ If you want to bundle the API inside your plugin jar, use `implementation` inste
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi-Paper</artifactId>
-  <version>1.21.x-17</version>
+  <version>1.21.x-18</version>
 </dependency>
 ```
 
@@ -76,7 +76,7 @@ repositories {
 }
 
 dependencies {
-  implementation "com.github.Eisi05:NpcApi-Paper:1.21.x-17"
+  implementation "com.github.Eisi05:NpcApi-Paper:1.21.x-18"
 }
 ```
 
