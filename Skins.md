@@ -32,11 +32,11 @@ Skin.fetchSkinAsync(png).thenAccept(opt -> opt.ifPresent(s ->
 ```
 
 ## 5) Dynamic skins (per-player/per-npc)
-NpcApi supports dynamic skins using `NpcSkin.of((player, npc) -> ..., fallbackSkin)`.
+NpcApi supports dynamic skins using `NpcSkin.of((player, npc, input) -> ..., fallbackSkin)`.
 
 ```java
 NpcSkin dyn = NpcSkin.of(
-  (viewer, npc1) -> Skin.fromPlayer(viewer), // per-viewer skin
+  (viewer, npc1, input) -> Skin.fromPlayer(viewer), // per-viewer skin
   new Skin(null, "", "") // fallback (must be a valid skin to show anything)
 );
 
