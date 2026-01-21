@@ -1,26 +1,29 @@
-# NpcAPI (Paper)
+# NpcPlugin / NpcAPI Wiki
 
-A simple API to create and manage customizable Minecraft NPCs on **Paper**.
+This wiki contains documentation for both:
 
-## What you get
-- Create and manage NPCs (`NPC`)
-- Customize appearance/behavior via `NpcOption`
-- React to interactions via `NpcInteractEvent` / `NPC#setClickEvent(...)`
-- Persist NPCs to disk via `NPC#save()` and auto-load via `NpcApi` initialization
-- Let NPCs walk using `PathfindingUtils` + `NPC#walkTo(...)`
-- Placeholder support (if PlaceholderAPI is installed) for dynamic names/skins
+- NpcPlugin (server/admin usage)
+- NpcAPI (developer usage)
 
-## Requirements
-- Java 21+
-- Paper 1.21.x (this repo targets Paper dev bundle `1.21.11-R0.1-SNAPSHOT`)
+## Plugin documentation
 
-## Pages
-- [Installation](Installation)
-- [Quickstart](Quickstart)
-- [NPC Basics](NPC-Basics)
-- [Options](Options)
-- [Skins](Skins)
-- [Events](Events)
-- [Pathfinding & Walking](Pathfinding-&-Walking)
-- [Persistence & Loading](Persistence-&-Loading)
-- [Troubleshooting](Troubleshooting)
+- [Plugin Home](PLUGIN-Home)
+- [Click Actions](PLUGIN-Click-Actions)
+- [Commands](PLUGIN-Commands)
+- [Path System](PLUGIN-Path-System)
+
+## API documentation
+
+- [API Home](API-Home)
+
+The detailed API pages currently live at the wiki root:
+
+- [Installation](API-Installation)
+- [Quickstart](API-Quickstart)
+- [NPC Basics](API-NPC-Basics)
+- [Options](API-Options)
+- [Skins](API-Skins)
+- [Events](API-Events)
+- [Pathfinding & Walking](API-Pathfinding-&-Walking)
+- [Persistence & Loading](API-Persistence-&-Loading)
+- [Troubleshooting](API-Troubleshooting)

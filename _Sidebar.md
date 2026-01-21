@@ -1,17 +1,22 @@
-## Start Here
-- [Home](Home)
-- [Installation](Installation)
-- [Quickstart](Quickstart)
+## NPC Plugin Wiki
 
-## API
-- [NPC Basics](NPC-Basics)
-- [Options](Options)
-- [Skins](Skins)
-- [Events](Events)
+### Getting Started
+- [[Home]]
+- [[Quickstart|API-Quickstart]]
+- [[Installation|API-Installation]]
 
-## Advanced
-- [Pathfinding & Walking](Pathfinding-&-Walking)
-- [Persistence & Loading](Persistence-&-Loading)
+### Plugin Usage
+- [[Plugin Home|PLUGIN-Home]]
+- [[Commands|PLUGIN-Commands]]
+- [[Click Actions|PLUGIN-Click-Actions]]
+- [[Path System|PLUGIN-Path-System]]
 
-## Help
-- [Troubleshooting](Troubleshooting)
+### API Documentation
+- [[API Home|API-Home]]
+- [[NPC Basics|API-NPC-Basics]]
+- [[Options|API-Options]]
+- [[Skins|API-Skins]]
+- [[Events|API-Events]]
+- [[Pathfinding & Walking|API-Pathfinding-&-Walking]]
+- [[Persistence & Loading|API-Persistence-&-Loading]]
+- [[Troubleshooting|API-Troubleshooting]]
