@@ -1,7 +1,3 @@
-> [!WARNING]
-> Version 2.0.x-beta is currently not stable, use at your own risk!
-> Last stable version is **1.21.x-21**.
-
 NpcAPI can be used in 2 common ways:
 
 ## 1) As a server plugin dependency (compileOnly/provided)
@@ -22,7 +18,7 @@ NpcAPI can be used in 2 common ways:
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi-Paper</artifactId>
-  <version>2.0.4-beta</version>
+  <version>2.1.0</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -36,7 +32,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly 'com.github.Eisi05:NpcApi-Paper:2.0.4-beta'
+  compileOnly 'com.github.Eisi05:NpcApi-Paper:2.1.0'
 }
 ```
 
@@ -68,7 +64,7 @@ You include NpcAPI as a normal dependency and shade/relocate it into your jar.
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi-Paper</artifactId>
-  <version>2.0.4-beta</version>
+  <version>2.1.0</version>
 </dependency>
 ```
 
@@ -81,7 +77,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.Eisi05:NpcApi-Paper:2.0.4-beta'
+  implementation 'com.github.Eisi05:NpcApi-Paper:2.1.0'
 }
 ```
 
