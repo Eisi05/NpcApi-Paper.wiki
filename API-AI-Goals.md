@@ -58,6 +58,14 @@ public class MyCustomGoal extends Goal {
         // Default is false (goals cannot be interrupted)
         return true;
     }
+    
+    @Override
+    protected boolean canBeRemovedNow(@NotNull NPC npc) {
+        // Check if this goal can be removed immediately without being queued
+        // Default implementation returns !canContinue(npc)
+        // Override this for goals that need special removal logic
+        return !canContinue(npc);
+    }
 }
 ```
 
