@@ -17,7 +17,7 @@ NpcAPI can be used in 2 common ways:
 
 <dependency>
   <groupId>com.github.Eisi05</groupId>
-  <artifactId>NpcApi-Paper</artifactId>
+  <artifactId>NpcApi</artifactId>
   <version>2.1.0</version>
   <scope>provided</scope>
 </dependency>
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly 'com.github.Eisi05:NpcApi-Paper:2.1.0'
+  compileOnly 'com.github.Eisi05:NpcApi:2.1.0'
 }
 ```
 
@@ -63,7 +63,7 @@ You include NpcAPI as a normal dependency and shade/relocate it into your jar.
 
 <dependency>
   <groupId>com.github.Eisi05</groupId>
-  <artifactId>NpcApi-Paper</artifactId>
+  <artifactId>NpcApi</artifactId>
   <version>2.1.0</version>
 </dependency>
 ```
@@ -77,7 +77,7 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.Eisi05:NpcApi-Paper:2.1.0'
+  implementation 'com.github.Eisi05:NpcApi:2.1.0'
 }
 ```
 
