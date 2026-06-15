@@ -18,7 +18,7 @@ NpcAPI can be used in 2 common ways:
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi</artifactId>
-  <version>2.2.2</version>
+  <version>2.3.3</version>
   <scope>provided</scope>
 </dependency>
 ```
@@ -32,7 +32,7 @@ repositories {
 }
 
 dependencies {
-  compileOnly 'com.github.Eisi05:NpcApi:2.2.2'
+  compileOnly 'com.github.Eisi05:NpcApi:2.3.3'
 }
 ```
 
@@ -64,7 +64,7 @@ You include NpcAPI as a normal dependency and shade/relocate it into your jar.
 <dependency>
   <groupId>com.github.Eisi05</groupId>
   <artifactId>NpcApi</artifactId>
-  <version>2.2.2</version>
+  <version>2.3.3</version>
 </dependency>
 ```
 
@@ -77,11 +77,11 @@ repositories {
 }
 
 dependencies {
-  implementation 'com.github.Eisi05:NpcApi:2.2.2'
+  implementation 'com.github.Eisi05:NpcApi:2.3.3'
 }
 ```
 
 ## Requirements
 
 - Java 17+
-- Paper 1.21+
+- Spigot 1.17+ (NpcAPI contains multi-version wrapper logic)
