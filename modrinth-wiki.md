@@ -4,13 +4,18 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 
 **If you have any suggestions or encounter any issues, you can use the issue page or via Discord @Eisi05**
 
+> ⚠️ **Important:** If you're upgrading from a version **earlier than 2.1.0**, you must first update to a version between **2.1.0** and **2.4.2** before installing **3.2.x**.
+
+### 🌍 Translations & Localization:
+> If you want to add a new language to the project, please reach out to me so I can set it up on Crowdin for you! Or you can send me a translated .zip file directly
+
 *If you want to make a tutorial video about it, feel free to do so*
 
 ## Supported Versions
 
-> **Spigot**: *1.17.1 - 26.1.2*
+> **Spigot**: *1.20.6 - 26.2*
 >
-> **Paper**: *1.21 - 26.1.2*
+> **Paper**: *1.21 - 26.2*
 
 ## Overview
 
@@ -59,7 +64,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
     - Support for local, instance, and global variables.
     - Execute commands within expressions and use their results.
 - **Localization + PlaceholderAPI**
-    - Ships with language files (default `en`).
+    - Ships with language files (default `en_US`).
     - PlaceholderAPI is supported (soft-depend): placeholders can be used in plugin messages where applicable.
 
 ## Guides
@@ -72,7 +77,7 @@ Create, customize, and manage player-like NPCs with an in-game editor GUI, click
 2. Start the server once.
 3. Configure (optional):
     - `plugins/NpcPlugin/config.yml`
-    - `plugins/NpcPlugin/lang/<language>/*.yml`
+    - `plugins/NpcPlugin/lang/<language>/*.json`
 4. Restart or run `/npc reload`.
 
 ### Quick Start
@@ -416,15 +421,34 @@ For the full syntax reference, see the [Expression Parser documentation](https:/
 
 ### Core
 
-- `/npc create`
-- `/npc copy <uuid>`
+- `/npc create [tags...]`
+- `/npc copy <npc>`
 - `/npc edit` (toggle edit-mode)
+- `/npc edit <npc>` (edit specific NPC)
+- `/npc edit <npc> <key> <value>` (edit specific NPC option)
+- `/npc delete <npc> [force]` (delete specific NPC)
 - `/npc list` (opens NPC list GUI)
-- `/npc tp <uuid> [location] [rotation]`
-- `/npc tphere <uuid>`
-- `/npc reload`
+- `/npc tp <npc> [location] [rotation]`
+- `/npc tphere <npc>`
+- `/npc reload [npc]`
 - `/npc version`
 - `/npc update` (checks for a new plugin version)
+- `/npc cancel <npc>` (cancels NPC click action)
+- `/npc cancel all` (cancels all NPC click actions)
+- `/npc load <npc>` (loads NPC from storage)
+- `/npc load <npc> <location>` (loads NPC at specific location)
+- `/npc load <npc> <location> <rotation>` (loads NPC at specific location with rotation)
+- `/npc click <npc>` (executes NPC click action on self)
+- `/npc click <npc> <target>` (executes NPC click action on target)
+- `/npc move <npc> turn <degree>` (rotates NPC by relative degrees)
+- `/npc move <npc> <flag> [steps] [speed]` (moves NPC using direction flags)
+- `/npc help` (shows help message)
+- `/npc issue` (shows issue tracker link)
+- `/npc wiki` (shows wiki link)
+- `/npc message <player> <message>` (Can be used in command actions to send a message which also allows '&' color codes)
+- `/npc tag <npc> add <tag>` (adds a tag to an NPC)
+- `/npc tag <npc> remove <tag>` (removes a tag from an NPC)
+- `/npc tag <npc> list` (lists all tags of an NPC)
 
 ### Config
 
@@ -469,6 +493,57 @@ Main subcommands:
 - `test <name> [speed]`
 - `edit <name>`
 
+## Movement
+
+All movement commands are under:
+
+- `/npc movement ...`
+
+Main subcommands:
+
+- `record start [player]` (starts recording movement)
+- `record stop [player] <name> [overwrite]` (stops recording and saves)
+- `record stop <name> [overwrite]` (stops recording and saves for self)
+- `record` (gives recording item)
+- `list [page]` (lists all movement recordings with pagination)
+- `details <name>` (shows detailed information about a recording)
+- `delete <name>` (deletes a movement recording)
+- `play <name> [speed]` (plays a recording on self)
+- `play <name> <target> [speed]` (plays a recording on target)
+
+## Execute Context (**Paper only**)
+
+Execution modifiers allowing dynamic target selection and context redirection for NPC subcommands:
+
+- `/npc execute as <selector> run <command>` (executes targeted NPC command as the selected NPC context)
+- `/npc execute at <selector> run <command>` (executes targeting location and orientation of selected NPC)
+- `/npc execute positioned as <selector> run <command>` (executes at the position of selected NPC)
+- `/npc execute rotated as <selector> run <command>` (executes with the rotation angles of selected NPC)
+
+---
+
+## NPC Selector System (**Paper only**)
+
+The target selector system (`NpcSelector`) parses entity target syntax matching standard Minecraft target selectors to query registered NPCs:
+
+* **Target Specifiers**:
+    * `@a` – Matches all loaded/registered NPCs.
+    * `@s` – Matches the self-referential NPC currently targeted inside an active `/npc execute` context.
+    * `@n` / `@p` – Targets the single nearest NPC relative to the command source origin.
+    * `@r` – Selects a random NPC candidate.
+    * `<name|uuid>` – Directly queries an NPC by display name or unique ID.
+* **Filter Arguments (`[...]`)**:
+    * `tag=<value>` / `tag=!<value>` – Filters NPCs possessing (or missing) specific assigned tags.
+    * `nbt={<key>:<value>}` – Evaluates target options against specific internal `NpcOption` states or custom stored data.
+    * `distance=<min>..<max>` – Constrains candidates based on Euclidean distance boundaries from the execution origin.
+    * `limit=<count>` – Restricts maximum return results.
+
+## Wait trigger
+
+Used with the `Wait` click action (command mode):
+
+- `/npc wait <player> <name> [values...]`
+
 ### Variables
 
 Manage server-wide global variables via commands:
@@ -500,13 +575,13 @@ Variables can also be managed via the SetVariable click action and used in expre
 - `placeholder-timer`:
     - Time in ticks between placeholder refreshes.
 - `check-path`:
-  - Checks if a path is valid (solid block beneath the path)
+    - Checks if a path is valid (solid block beneath the path)
 - `walking-viewer-distance`:
-  - Distance in blocks at which players can see NPCs walking
+    - Distance in blocks at which players can see NPCs walking
 - `precise-sleeping-hitbox`:
-  - If true, uses precise hitbox detection for sleeping NPCs
+    - If true, uses precise hitbox detection for sleeping NPCs
 - `load-chunks-on-path`:
-  - If true, loads chunks on the path of the NPCs
+    - If true, loads chunks on the path of the NPCs
 
 </details>
 
