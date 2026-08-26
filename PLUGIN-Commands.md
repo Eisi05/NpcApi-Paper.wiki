@@ -47,6 +47,7 @@
 - `/npc config walking-viewer-distance [distance]`
 - `/npc config precise-sleeping-hitbox [true|false]`
 - `/npc config load-chunks-on-path [true|false]`
+- `/npc config pathfinding-factory [a_star|bounding_box] [gridStep]`
 - `/npc config name-display`
 - `/npc config list`
 
@@ -68,7 +69,7 @@ Main subcommands:
 - `point remove [index|location]`
 - `point list [page]`
 - `point clear`
-- `create [name] [maxIterations] [allowDiagonalMovement]`
+- `create [name] [pathfinder] [maxIterations] [allowDiagonalMovement]`
 - `delete <name>`
 - `list [page]`
 - `visualize [name]`
@@ -111,16 +112,16 @@ Execution modifiers allowing dynamic target selection and context redirection fo
 The target selector system (`NpcSelector`) parses entity target syntax matching standard Minecraft target selectors to query registered NPCs:
 
 * **Target Specifiers**:
-  * `@a` – Matches all loaded/registered NPCs.
-  * `@s` – Matches the self-referential NPC currently targeted inside an active `/npc execute` context.
-  * `@n` / `@p` – Targets the single nearest NPC relative to the command source origin.
-  * `@r` – Selects a random NPC candidate.
-  * `<name|uuid>` – Directly queries an NPC by display name or unique ID.
+    * `@a` – Matches all loaded/registered NPCs.
+    * `@s` – Matches the self-referential NPC currently targeted inside an active `/npc execute` context.
+    * `@n` / `@p` – Targets the single nearest NPC relative to the command source origin.
+    * `@r` – Selects a random NPC candidate.
+    * `<name|uuid>` – Directly queries an NPC by display name or unique ID.
 * **Filter Arguments (`[...]`)**:
-  * `tag=<value>` / `tag=!<value>` – Filters NPCs possessing (or missing) specific assigned tags.
-  * `nbt={<key>:<value>}` – Evaluates target options against specific internal `NpcOption` states or custom stored data.
-  * `distance=<min>..<max>` – Constrains candidates based on Euclidean distance boundaries from the execution origin.
-  * `limit=<count>` – Restricts maximum return results.
+    * `tag=<value>` / `tag=!<value>` – Filters NPCs possessing (or missing) specific assigned tags.
+    * `nbt={<key>:<value>}` – Evaluates target options against specific internal `NpcOption` states or custom stored data.
+    * `distance=<min>..<max>` – Constrains candidates based on Euclidean distance boundaries from the execution origin.
+    * `limit=<count>` – Restricts maximum return results.
 
 ## Wait trigger
 
