@@ -163,6 +163,7 @@ Example:
 #### `Server` (BungeeCord)
 
 Sends the player to another BungeeCord server.
+You have to use the server name specified in the BungeeCord config and not the server address!
 
 Example server name:
 
@@ -398,6 +399,7 @@ Use mathematical expressions in click actions, goal conditions, and variable cal
 **Special Variables**:
 - `$self.rightClick` / `$self.leftClick` - Click type (1 or 0)
 - `$self.sneaking`, `$self.flying`, `$self.op` - Player state
+- `$self.permission.<permission>` - Player permission check
 - `$loop.index` - Loop iteration index
 
 ### Command Execution
