@@ -2,7 +2,7 @@ NpcAPI can be used in 2 common ways:
 
 ## 1) As a server plugin dependency (compileOnly/provided)
 
-- You install **NpcPlugin** on the server.
+- You install **[NpcPlugin](https://modrinth.com/plugin/npc-plugin)** on the server.
 - Your plugin depends on it.
 
 ### Maven
