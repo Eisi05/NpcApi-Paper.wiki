@@ -84,4 +84,4 @@ dependencies {
 ## Requirements
 
 - Java 21+
-- Spigot 1.20.6+ (NpcAPI contains multi-version wrapper logic)
+- Paper 1.21+ (NpcAPI contains multi-version wrapper logic)
