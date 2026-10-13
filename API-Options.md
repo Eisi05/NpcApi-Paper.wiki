@@ -4,9 +4,9 @@ NpcAPI uses `NpcOption<T, S>` to configure behavior/appearance.
 
 ```java
 import de.eisi05.npc.api.objects.NpcOption;
-import org.bukkit.ChatColor;
+import de.eisi05.npc.api.wrapper.enums.ChatFormat;
 
-npc.setOption(NpcOption.GLOWING, ChatColor.RED);
+npc.setOption(NpcOption.GLOWING, ChatFormat.RED);
 
 // make NPC automatically look at nearby players (distance in blocks)
 npc.setOption(NpcOption.LOOK_AT_PLAYER, 6.0);

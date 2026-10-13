@@ -28,10 +28,12 @@ public final class MyPlugin extends JavaPlugin {
 ```java
 import de.eisi05.npc.api.objects.NPC;
 import de.eisi05.npc.api.objects.NpcName;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 
 Location spawn = player.getLocation();
-NPC npc = new NPC(spawn, NpcName.ofLegacy("&aHello"));
+NPC npc = new NPC(spawn, NpcName.of(Component.text("Hello", NamedTextColor.GREEN)));
 
 npc.setEnabled(true);
 

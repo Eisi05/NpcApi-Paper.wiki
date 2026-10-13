@@ -3,8 +3,11 @@
 Common constructors:
 
 ```java
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+
 NPC npc1 = new NPC(location, NpcName.empty());
-NPC npc2 = new NPC(location, NpcName.ofLegacy("&eShop"));
+NPC npc2 = new NPC(location, NpcName.of(Component.text("Shop", NamedTextColor.YELLOW)));
 ```
 
 Notes:
@@ -45,9 +48,12 @@ npc.setEnabled(false);
 Some changes require a `reload()` (unless you enable auto-update via config).
 
 ```java
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.format.NamedTextColor;
+
 npc.setLocation(newLocation);
 
-npc.setName(NpcName.ofLegacy("&bNew Name"));
+npc.setName(NpcName.of(Component.text("New Name", NamedTextColor.AQUA)));
 
 npc.reload();
 ```
