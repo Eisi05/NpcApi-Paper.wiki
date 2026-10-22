@@ -26,54 +26,73 @@ Path path = PathfindingUtils.findPath(
 
 ```java
 PathfindingUtils.findPathAsync(waypoints, 50_000, true, (progress) -> {
-  // progress updates (0.0 to 1.0)
-}).thenAccept(path -> {
-  // use the path
-});
+        // progress updates (0.0 to 1.0)
+        }).thenAccept(path -> {
+        // use the path
+        });
 ```
 
-### Advanced Usage with Entity Capabilities
+### Advanced Usage with Builder API
+
+For complex configurations, use the Builder API:
 
 ```java
 import de.eisi05.npc.api.pathfinding.algorithm.AbstractPathfinder;
 import de.eisi05.npc.api.pathfinding.movement.NavCapabilities;
 
-// With custom pathfinder factory
+// With custom pathfinder factory and entity capabilities
 Path path = PathfindingUtils.findPath(
-    pathfinderFactory,           // AbstractPathfinder.PathfinderFactory
-    waypoints,
-    50_000,                      // maxIterations
-    true,                        // allowDiagonalMovement
-    1.8,                         // entityHeight
-    0.6,                         // entityWidth
-    NavCapabilities.of(EntityType.PLAYER),  // entity capabilities
-    (progress, iterations) -> {
-        // progress updates with iteration count
-    }
+    PathfindingUtils.builder(waypoints)
+        .factory(pathfinderFactory)
+        .maxIterations(50_000)
+        .allowDiagonalMovement(true)
+        .entityHeight(1.8)
+        .entityWidth(0.6)
+        .capabilities(NavCapabilities.of(EntityType.PLAYER))
+        .progressListener((progress, iterations) -> {
+            // progress updates with iteration count
+        })
 );
 
 // With abortable search
 Path path = PathfindingUtils.findPath(
-    null,                        // use default pathfinder
-    waypoints,
-    50_000,
-    true,
-    1.8,
-    0.6,
-    null,                        // no capability restrictions
-    null,                        // no progress listener
-    () -> shouldCancel           // BooleanSupplier - polled during search
+    PathfindingUtils.builder(waypoints)
+        .maxIterations(50_000)
+        .allowDiagonalMovement(true)
+        .cancelled(() -> shouldCancel)  // BooleanSupplier - polled during search
 );
+
+// Async with builder
+PathfindingUtils.findPathAsync(
+    PathfindingUtils.builder(waypoints)
+        .maxIterations(50_000)
+        .allowDiagonalMovement(true)
+        .capabilities(NavCapabilities.of(EntityType.PLAYER))
+        .progressListener((progress, iterations) -> {
+            // progress updates
+        })
+).thenAccept(path -> {
+    // use the path
+});
+
+// Or use builder's buildAsync() directly
+PathfindingUtils.builder(waypoints)
+    .maxIterations(50_000)
+    .allowDiagonalMovement(true)
+    .buildAsync()
+    .thenAccept(path -> {
+        // use the path
+    });
 ```
 
 ### Error Handling
 
 ```java
 try {
-    Path path = PathfindingUtils.findPath(waypoints, 50_000, true, null);
+Path path = PathfindingUtils.findPath(waypoints, 50_000, true, null);
 } catch (PathfindingUtils.PathfindingException e) {
-    PathingResult reason = e.getReason();
-    int iterations = e.getIterations();
+PathingResult reason = e.getReason();
+int iterations = e.getIterations();
 
     switch (reason) {
         case NO_PATH -> Bukkit.broadcastMessage("No route exists");
@@ -83,7 +102,7 @@ try {
         case DIFFERENT_WORLDS -> Bukkit.broadcastMessage("Waypoints in different worlds");
         case CANCELLED -> Bukkit.broadcastMessage("Search was cancelled");
     }
-}
+            }
 ```
 
 ## Walk the NPC
@@ -92,14 +111,14 @@ try {
 import de.eisi05.npc.api.enums.WalkingResult;
 
 npc.walkTo(
-  path,
+        path,
   0.3,     // walkSpeed (clamped 0.1 .. 1)
-  true,    // changeRealLocation
-  (WalkingResult result) -> {
-    // SUCCESS or CANCELLED
-  }
-  // optionally: viewers...
-);
+          true,    // changeRealLocation
+          (WalkingResult result) -> {
+        // SUCCESS or CANCELLED
+        }
+        // optionally: viewers...
+        );
 ```
 
 Notes:
@@ -120,10 +139,10 @@ import org.bukkit.entity.EntityType;
 
 // Get capabilities for an entity type
 NavCapabilities caps = NavCapabilities.of(EntityType.PLAYER);
-NavCapabilities cowCaps = NavCapabilities.of(EntityType.COW);
+        NavCapabilities cowCaps = NavCapabilities.of(EntityType.COW);
 
-// Unknown types return DEFAULT (permissive)
-NavCapabilities unknown = NavCapabilities.of(null); // = DEFAULT
+        // Unknown types return DEFAULT (permissive)
+        NavCapabilities unknown = NavCapabilities.of(null); // = DEFAULT
 ```
 
 ### Check Capabilities
@@ -147,9 +166,9 @@ MovementMode mode = caps.movement();           // GROUND, AQUATIC, or FLYING
 ```java
 // Override capabilities for an entity type
 NavCapabilities custom = NavCapabilities.DEFAULT
-    .maxJumpHeight(3.0)           // Super jumper
-    .canClimbWalls(true)          // Wall climber
-    .movement(MovementMode.FLYING); // Flyer
+                .maxJumpHeight(3.0)           // Super jumper
+                .canClimbWalls(true)          // Wall climber
+                .movement(MovementMode.FLYING); // Flyer
 
 NavCapabilities.register(EntityType.VILLAGER, custom);
 
@@ -170,10 +189,10 @@ NavCapabilities.resetToDefaults();
 NavCapabilities base = NavCapabilities.of(EntityType.PLAYER);
 
 NavCapabilities modified = base
-    .maxJumpHeight(2.5)           // Higher jump
-    .canClimbWalls(true)          // Add wall climbing
-    .swimSpeedFactor(1.5)         // Faster swimming
-    .flySpeedFactor(2.0);         // Faster flying
+        .maxJumpHeight(2.5)           // Higher jump
+        .canClimbWalls(true)          // Add wall climbing
+        .swimSpeedFactor(1.5)         // Faster swimming
+        .flySpeedFactor(2.0);         // Faster flying
 ```
 
 ### Built-in Entity Behavior
@@ -204,10 +223,10 @@ import de.eisi05.npc.api.movement.MovementRecording;
 // Start recording a player's movements
 long sessionId = MovementRecorder.startRecording(player, 1); // 1 tick = 50ms interval
 
-// ... player moves around ...
+        // ... player moves around ...
 
-// Stop recording and get the data
-MovementRecording recording = MovementRecorder.stopRecording(player);
+        // Stop recording and get the data
+        MovementRecording recording = MovementRecorder.stopRecording(player);
 ```
 
 ### Save & Load Recordings
@@ -231,14 +250,14 @@ import de.eisi05.npc.api.movement.MovementReplayer;
 import de.eisi05.npc.api.objects.NPC;
 
 long replayId = MovementReplayer.startReplay(
-    npc -> npc, // NPC supplier (can customize NPC before replay)
-    recording,
-    1.0,       // speedMultiplier (1.0 = normal speed, 2.0 = 2x speed)
-    true,      // changeRealLocation
-    result -> {
-        // ReplayResult.COMPLETED, CANCELLED, or ERROR
-    },
-    viewer1, viewer2 // viewers who will see the replay
+        npc -> npc, // NPC supplier (can customize NPC before replay)
+        recording,
+        1.0,       // speedMultiplier (1.0 = normal speed, 2.0 = 2x speed)
+        true,      // changeRealLocation
+        result -> {
+            // ReplayResult.COMPLETED, CANCELLED, or ERROR
+        },
+        viewer1, viewer2 // viewers who will see the replay
 );
 ```
 
@@ -261,12 +280,12 @@ boolean isReplaying = MovementReplayer.isReplaying(npc);
 MovementRecorder.RecordingSession session = MovementRecorder.getActiveSession(player);
 
 if (session != null) {
-    long sessionId = session.getSessionId();
-    int intervalTicks = session.getIntervalTicks();
-    long startTime = session.getStartTime();
-    long duration = session.getDuration();
-    int movementCount = session.getMovementCount();
-    List<MovementData> movements = session.getMovements();
+long sessionId = session.getSessionId();
+int intervalTicks = session.getIntervalTicks();
+long startTime = session.getStartTime();
+long duration = session.getDuration();
+int movementCount = session.getMovementCount();
+List<MovementData> movements = session.getMovements();
 }
 ```
 
